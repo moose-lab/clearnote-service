@@ -73,7 +73,10 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
 
   const html = await res.text();
   assert.match(html, /<html lang="zh-CN">/);
-  assert.match(html, /<title>轻译 ClearNote — 英文办公翻译与语法检查 Chrome 插件<\/title>/);
+  assert.match(html, /<title>轻译 ClearNote — 英文办公翻译与中式英语语法纠错 Chrome 插件<\/title>/);
+  assert.match(html, /--paper:\s*#F7F5EE/);
+  assert.match(html, /--marker:\s*#2A4BD7/);
+  assert.match(html, /免费添加到 Chrome/);
   assert.match(html, /<link rel="canonical" href="https:\/\/desk\.minghao\.si\/" \/>/);
   assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/);
   assert.match(html, /property="og:image" content="https:\/\/desk\.minghao\.si\/og-image\.png"/);

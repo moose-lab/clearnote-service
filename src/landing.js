@@ -166,10 +166,10 @@ export function renderLandingHtml(requestUrl, env = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- Primary SEO -->
-  <title>轻译 ClearNote — 英文办公翻译与语法检查 Chrome 插件</title>
+  <title>轻译 ClearNote — 英文办公翻译与中式英语语法纠错 Chrome 插件</title>
   <meta
     name="description"
-    content="轻译 ClearNote 是免费开源的英文办公 Chrome 插件：零配置即用，集划词、剪贴板与侧边栏中英互译及职场英文语法检查于一体，附中英双语修改解析，轻松告别中式英语。"
+    content="专为英文办公打造的免费 Chrome 插件：Slack、Gmail、Teams 划词与剪贴板实时中英互译，英文邮件中式英语红笔纠错并附中文原理解析。免注册、免 API Key，3 秒一键安装即用。"
   />
   <meta name="robots" content="${robotsContent}" />
   <link rel="canonical" href="${canonicalUrl}" />
@@ -179,22 +179,22 @@ export function renderLandingHtml(requestUrl, env = {}) {
   <meta property="og:site_name" content="轻译 ClearNote" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:title" content="轻译 ClearNote — 英文办公翻译与语法检查 Chrome 插件" />
+  <meta property="og:title" content="轻译 ClearNote — 英文办公，读得懂，写得地道" />
   <meta
     property="og:description"
-    content="零配置、免费开源的 Chrome 插件：划词/剪贴板/侧边栏即时中英互译 + 职场英文语法检查与中英双语修改解析，专为非母语职场人打造。"
+    content="免费开源的英文办公 Chrome 插件：Slack/Gmail/Teams 划词与剪贴板即时中英互译 + 英文邮件中式英语红笔纠错与中文原理解析，免注册无 API Key。"
   />
   <meta property="og:image" content="${ogImageUrl}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="轻译 ClearNote Chrome 插件界面：侧边栏中英互译与职场英文语法双语修改解析" />
+  <meta property="og:image:alt" content="轻译 ClearNote 纸上涂鸦风英文办公 Chrome 插件：中英互译与中式英语红笔批注解析" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="轻译 ClearNote — 英文办公翻译与语法检查 Chrome 插件" />
+  <meta name="twitter:title" content="轻译 ClearNote — 英文办公，读得懂，写得地道" />
   <meta
     name="twitter:description"
-    content="零配置、免费开源的英文办公 Chrome 插件：划词/剪贴板/侧边栏中英互译 + 职场英文语法检查与双语修改解析。"
+    content="免费开源的英文办公 Chrome 插件：Slack/Gmail/Teams 复制即译 + 英文邮件中式英语红笔纠错与中文原理解析。"
   />
   <meta name="twitter:image" content="${ogImageUrl}" />
   <meta name="twitter:image:alt" content="轻译 ClearNote Chrome 插件预览" />
@@ -203,87 +203,113 @@ export function renderLandingHtml(requestUrl, env = {}) {
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#f6f7f5" />
+  <meta name="theme-color" content="#F7F5EE" />
 ${verificationMeta ? `${verificationMeta}\n` : ""}
   <!-- Structured Data (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">${buildJsonLd(siteUrl)}</script>
 
   <style>
     :root {
-      --bg-page: #f6f7f5;
-      --bg-card: #ffffff;
-      --bg-subtle: #eff2ef;
-      --border-light: #e4e8e5;
-      --border-focus: #177961;
-      --text-main: #18221f;
-      --text-secondary: #4c5955;
-      --text-muted: #76847f;
-      --brand: #177961;
-      --brand-hover: #12614e;
-      --brand-soft: #e7f4f0;
-      --amber-soft: #fef5e6;
-      --amber-border: #fde2b4;
-      --amber-text: #92400e;
-      --diff-del-bg: #fee2e2;
-      --diff-del-text: #b91c1c;
-      --diff-add-bg: #d1fae5;
-      --diff-add-text: #065f46;
-      --surface-corrected: #f4fbf8;
-      --border-corrected: #bfe3d6;
+      /* Unified with minghao.si Paper-Doodle Design System */
+      --paper: #F7F5EE;
+      --ink: #1C1C1C;
+      --ink-muted: #4F4B44;
+      --marker: #2A4BD7;
+      --marker-dark: #16288A;
+      --highlight: #FFE34D;
+      --sticky: #FFF2A8;
+      --stamp: #D7263D;
+      --mint: #C9F0C2;
+      --tape-yellow: rgba(255, 227, 77, 0.78);
+      --tape-blue: rgba(191, 208, 255, 0.85);
+      --grid-line: rgba(42, 75, 215, 0.05);
+      --grid-size: 28px;
+      --border-sketch: 2px solid var(--ink);
+      --radius-sketch-a: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      --radius-sketch-b: 15px 225px 15px 255px / 255px 15px 225px 15px;
+      --shadow-hard: 4px 4px 0 var(--ink);
+      --shadow-hard-sm: 3px 3px 0 var(--ink);
+      --shadow-paper: 3px 6px 0 rgba(28, 28, 28, 0.12);
+
+      /* Semantic Aliases for Lower Sections */
+      --bg-page: var(--paper);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #ECE8DC;
+      --border-light: #D6D1C4;
+      --border-focus: var(--marker);
+      --text-main: var(--ink);
+      --text-secondary: var(--ink-muted);
+      --text-muted: #6E695F;
+      --brand: var(--marker);
+      --brand-hover: var(--marker-dark);
+      --brand-soft: #E8EEFF;
+      --amber-soft: var(--sticky);
+      --amber-border: #E5CE66;
+      --amber-text: #7A5400;
+      --diff-del-bg: #FDE4E7;
+      --diff-del-text: var(--stamp);
+      --diff-add-bg: var(--mint);
+      --diff-add-text: #155724;
+      --surface-corrected: #F3FBF1;
+      --border-corrected: #9EDB94;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --shadow-xs: 0 1px 2px rgba(24, 34, 31, 0.04);
-      --shadow-sm: 0 2px 8px rgba(24, 34, 31, 0.05);
+      --shadow-xs: 2px 2px 0 rgba(28, 28, 28, 0.08);
+      --shadow-sm: 3px 3px 0 rgba(28, 28, 28, 0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-      font-size: 15px;
-      line-height: 1.68;
-      color: var(--text-main);
-      background: var(--bg-page);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: clip;
     }
 
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { color: var(--brand-hover); }
+    a { color: var(--marker); text-decoration: none; }
+    a:hover { color: var(--marker-dark); }
     button, textarea { font-family: inherit; }
 
     .container {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Sticky Header */
+    /* Sticky Header (Paper Desk Nav) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(247, 245, 238, 0.92);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 2px solid var(--ink);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 62px;
+      min-height: 64px;
     }
     .brand-link {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 16.5px;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 17px;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
@@ -291,127 +317,346 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       width: 30px;
       height: 30px;
       border-radius: 8px;
+      border: 1.5px solid var(--ink);
       display: block;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
     .nav-links a {
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      font-weight: 600;
     }
-    .nav-links a:hover { color: var(--brand); }
+    .nav-links a:hover { color: var(--marker); }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    /* Buttons (DESIGN.md) */
+    /* Tactile Paper-Doodle Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sketch-a);
       font-size: 14.5px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.3;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      border: 2px solid var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
       text-decoration: none;
       white-space: nowrap;
     }
-    .btn-sm { padding: 8px 14px; font-size: 13.5px; }
-    .btn-lg { padding: 12px 22px; font-size: 15.5px; }
+    .btn-sm { padding: 7px 14px; font-size: 13.5px; box-shadow: 2px 2px 0 var(--ink); }
+    .btn-lg { padding: 14px 24px; font-size: 16px; }
     .btn-primary {
-      background: var(--brand);
-      color: #ffffff;
+      background: var(--marker);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-hard);
     }
     .btn-primary:hover {
-      background: var(--brand-hover);
-      color: #ffffff;
+      background: var(--marker-dark);
+      color: #FFFFFF;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
     }
     .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-light);
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: var(--shadow-hard-sm);
     }
     .btn-secondary:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
+      background: var(--sticky);
+      color: var(--ink);
+      transform: translate(-1px, -1px);
     }
     .btn-ghost {
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      border-color: var(--border-light);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
     }
     .btn-ghost:hover {
       background: var(--bg-subtle);
-      color: var(--text-main);
+      color: var(--ink);
     }
     .btn:focus-visible, a:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--border-focus);
-      outline-offset: 2px;
+      outline: 2px solid var(--marker);
+      outline-offset: 3px;
     }
 
-    /* Hero */
+    /* New York Editorial Paper-Doodle Hero */
     .hero {
-      padding: 52px 0 36px;
-      text-align: center;
+      padding: 56px 0 44px;
+      position: relative;
     }
-    .pill-badge {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.94fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-copy {
+      text-align: left;
+    }
+    .eyebrow-stamp {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand);
+      padding: 5px 14px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sketch-b);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--marker);
+      display: inline-block;
+    }
+    .hero-kicker {
       font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--marker);
+      margin: 0 0 10px;
     }
     .hero h1 {
-      margin: 0 auto 16px;
-      max-width: 780px;
-      font-size: clamp(28px, 4.2vw, 40px);
-      line-height: 1.24;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      font-weight: 800;
+      margin: 0 0 18px;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-weight: 900;
+    }
+    .hl-swipe {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, transparent 52%, var(--highlight) 52%, var(--highlight) 94%, transparent 94%);
+      padding: 0 6px;
+      color: var(--ink);
     }
     .hero-lead {
-      margin: 0 auto 26px;
-      max-width: 700px;
-      font-size: 16.5px;
-      line-height: 1.72;
-      color: var(--text-secondary);
+      margin: 0 0 26px;
+      max-width: 560px;
+      font-size: 17px;
+      line-height: 1.76;
+      color: var(--ink-muted);
     }
-    .cta-group {
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .hero-cta-wrap {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .cta-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--marker);
+    }
+    .hero-try-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      padding-bottom: 2px;
+    }
+    .hero-try-link:hover {
+      color: var(--marker);
+      border-bottom-color: var(--marker);
+    }
+    .kw-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 14px;
+    }
+    .kw-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
     }
     .trust-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 18px;
-      font-size: 13.5px;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 18px;
     }
-    .trust-row a { color: var(--text-secondary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-    .trust-row a:hover { color: var(--brand); }
+    .trust-row a { color: var(--ink-muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .trust-row a:hover { color: var(--marker); }
+
+    /* Right Column: Paper-Doodle Proofreading Desk Card */
+    .hero-stage {
+      position: relative;
+      padding-top: 14px;
+    }
+    .washi-tape {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 112px;
+      height: 26px;
+      background: var(--tape-yellow);
+      border: 1px solid rgba(28, 28, 28, 0.16);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .paper-card {
+      position: relative;
+      background: #FFFFFF;
+      border: var(--border-sketch);
+      border-radius: var(--radius-sketch-a);
+      box-shadow: var(--shadow-hard);
+      padding: 24px 22px 20px;
+    }
+    .paper-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed var(--border-light);
+    }
+    .paper-meta {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .red-stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--stamp);
+      border: 2px solid var(--stamp);
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      background: #FFF6F7;
+    }
+    .paper-lines {
+      font-size: 16px;
+      line-height: 2.05;
+      color: var(--ink);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(42, 75, 215, 0.13) 31px,
+        rgba(42, 75, 215, 0.13) 32px
+      );
+      padding: 4px 2px 10px;
+    }
+    .pen-del {
+      color: var(--stamp);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      background: #FDE4E7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 3px;
+    }
+    .pen-fix {
+      color: #155724;
+      background: var(--mint);
+      border-bottom: 2px solid #2A7D3B;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .hero-sticky {
+      margin-top: 16px;
+      background: var(--sticky);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px 12px 4px 12px;
+      box-shadow: var(--shadow-paper);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      transform: rotate(-0.8deg);
+    }
+    .hero-sticky strong {
+      color: var(--marker);
+    }
+    .paper-card-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .hero-mini-switch {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .mini-tab {
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mini-tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero { padding: 36px 0 32px; }
+    }
 
     /* Collapsible 3-step ZIP guide */
     .zip-guide {
@@ -1015,41 +1260,89 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero (New York Editorial Paper-Doodle Theme) -->
     <section class="hero">
-      <div class="container">
-        <div class="pill-badge">零配置 · 免费开源 · Chrome / Edge / Arc 通用</div>
-        <h1>轻译 ClearNote：英文办公翻译与语法检查 Chrome 插件</h1>
-        <p class="hero-lead">
-          轻译 ClearNote 是专为非母语英文办公人群打造的零配置、免费开源 Chrome 插件。集网页划词、剪贴板自动识别与 Chrome 原生侧边栏中英互译于一体，并在撰写英文邮件、Slack 或 Teams 消息时提供职场语法检查与中英双语「为什么这样改」解析，无需注册账号，也无需申请 API Key。
-        </p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-stamp">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Chrome 免费开源插件 · v1.0.2 · 零配置即装即用</span>
+          </div>
+          <p class="hero-kicker">英文办公翻译 · 中式英语语法纠错</p>
+          <h1>英文办公，<br />读得懂，<mark class="hl-swipe">写得地道</mark>。</h1>
+          <p class="hero-lead">
+            看 <strong>Slack、Gmail、Teams</strong> 英文消息复制即译；写英文邮件实时圈出中式英语，并用<strong>中文大白话讲清「为什么这样改」</strong>——免注册账号，免填 API Key，装上就能用。
+          </p>
 
-        <div class="cta-group">
-          <a
-            class="btn btn-primary btn-lg"
-            href="${CHROME_WEB_STORE_URL}"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="cws-hero"
-          >一键添加到 Chrome（免费）</a>
-          <a
-            class="btn btn-secondary btn-lg"
-            href="#playground"
-            data-cta="try-demo-hero"
-          >先在线试一句 ↓</a>
+          <div class="hero-cta-wrap">
+            <a
+              class="btn btn-primary btn-lg"
+              href="${CHROME_WEB_STORE_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="cws-hero"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+              <span>免费添加到 Chrome · 3 秒开启</span>
+            </a>
+            <a class="hero-try-link" href="#playground" data-cta="try-demo-hero">↓ 现场试改一句中式英语</a>
+          </div>
+
+          <div class="kw-strip" aria-label="核心办公场景">
+            <span class="kw-chip">Slack / Teams 伴读翻译</span>
+            <span class="kw-chip">Gmail 英文邮件纠错</span>
+            <span class="kw-chip">中式英语润色与原理</span>
+            <span class="kw-chip">Chrome 侧边栏双语对照</span>
+          </div>
+
+          <div class="trust-row">
+            <span>✓ 永久免费基础功能</span>
+            <span>·</span>
+            <span>✓ 零日志隐私优先</span>
+            <span>·</span>
+            <a
+              href="${GITHUB_REPO_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="github-hero"
+            >GitHub 源码可审计 ↗</a>
+          </div>
         </div>
 
-        <div class="trust-row">
-          <span>无需注册 · 无需 API Key</span>
-          <span>·</span>
-          <span>数据最小化 · 本地优先</span>
-          <span>·</span>
-          <a
-            href="${GITHUB_REPO_URL}"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="github-hero"
-          >GitHub 完整开源代码可审计</a>
+        <div class="hero-stage" aria-label="纸上红笔批注与即时翻译示例">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <div class="paper-card">
+            <div class="paper-card-top">
+              <span class="paper-meta" id="hero-card-meta">DRAFT · GMAIL / SLACK 英文草稿</span>
+              <span class="red-stamp" id="hero-card-stamp">中式英语 -3</span>
+            </div>
+
+            <div id="hero-view-grammar">
+              <div class="paper-lines">
+                Hi Sarah, let's <span class="pen-del">discuss about</span><span class="pen-fix">discuss</span> the Q4 roadmap <span class="pen-del">on next Monday</span><span class="pen-fix">next Monday</span>. Look forward to <span class="pen-del">hear your feedbacks</span><span class="pen-fix">hearing your feedback</span>!
+              </div>
+              <div class="hero-sticky">
+                <strong>💡 为什么这样改：</strong> <code>discuss</code> 是及物动词不加 <code>about</code>；<code>next Monday</code> 前不加 <code>on</code>；<code>look forward to</code> 后接 <code>-ing</code>，且 <code>feedback</code> 不可数。
+              </div>
+            </div>
+
+            <div id="hero-view-translate" class="hidden">
+              <div class="paper-lines">
+                “Hey team, could we push the design review to Thursday afternoon so we have more bandwidth to polish the deck?”
+              </div>
+              <div class="hero-sticky">
+                <strong>⚡ 复制即译（英 → 中）：</strong>「大家好，我们能把设计评审推迟到周四下午吗？这样我们有更充裕的时间把演示文稿打磨好。」
+              </div>
+            </div>
+
+            <div class="paper-card-foot">
+              <div class="hero-mini-switch" role="group" aria-label="切换示例视图">
+                <button type="button" class="mini-tab active" data-hero-view="grammar">红笔语法批注</button>
+                <button type="button" class="mini-tab" data-hero-view="translate">英译中消息流</button>
+              </div>
+              <span>Cmd+C × 2 原地唤起</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1618,6 +1911,31 @@ ${faqHtml}
           })
           .join("");
       }
+
+      // Hero Paper-Doodle Card Mini-Switch
+      var heroGrammarView = document.getElementById("hero-view-grammar");
+      var heroTranslateView = document.getElementById("hero-view-translate");
+      var heroCardMeta = document.getElementById("hero-card-meta");
+      var heroCardStamp = document.getElementById("hero-card-stamp");
+      document.querySelectorAll("[data-hero-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-hero-view");
+          var isGram = mode === "grammar";
+          document.querySelectorAll("[data-hero-view]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          if (heroGrammarView) heroGrammarView.classList.toggle("hidden", !isGram);
+          if (heroTranslateView) heroTranslateView.classList.toggle("hidden", isGram);
+          if (heroCardMeta) {
+            heroCardMeta.textContent = isGram
+              ? "DRAFT · GMAIL / SLACK 英文草稿"
+              : "INBOX · SLACK / TEAMS 英文消息流";
+          }
+          if (heroCardStamp) {
+            heroCardStamp.textContent = isGram ? "中式英语 -3" : "侧边栏秒译";
+          }
+        });
+      });
 
       // Tab switcher
       function switchTab(mode) {

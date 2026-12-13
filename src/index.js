@@ -312,7 +312,7 @@ function cleanArray(arr) {
   return arr.slice(0, 10).map((x) => String(x || "").slice(0, 120));
 }
 
-const EDGE_CACHE_VERSION = "v3";
+const EDGE_CACHE_VERSION = "v4";
 
 function computeWeakEtag(str) {
   let hash = 2166136261;
