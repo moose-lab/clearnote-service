@@ -259,7 +259,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
@@ -1278,8 +1278,12 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
+      .container { padding: 0 16px; }
       .nav-links { display: none; }
-      .hero { padding: 36px 0 28px; }
+      .header-actions [data-cta="github-nav"] { display: none; }
+      .brand-link { font-size: 15.5px; gap: 8px; }
+      .header-inner { gap: 10px; }
+      .hero { padding: 24px 0 22px; }
       .section { padding: 28px 0; }
       .playground-top, .playground-body, .playground-footer { padding: 14px; }
       .btn-lg { width: 100%; }
