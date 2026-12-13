@@ -153,7 +153,7 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   assert.match(llmsRes.headers.get("Content-Type") || "", /text\/plain/i);
   const llmsTxt = await llmsRes.text();
   assert.match(llmsTxt, /https:\/\/desk\.minghao\.si\//);
-  assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/clearnote-.*\/opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(llmsTxt, /github\.com\/moose-lab\/clearnote-extension/);
 
   const ogPngRes = await worker.fetch(new Request("https://desk.minghao.si/og-image.png"), env, {});
