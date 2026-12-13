@@ -202,3 +202,40 @@ test("Env-var SEO verification tags, analytics scripts, and IndexNow key route r
   assert.match(idxRes.headers.get("Content-Type") || "", /text\/plain/i);
   assert.equal(await idxRes.text(), "indexnowkey987654");
 });
+
+test("Landing page inline grammar analyzer finishes instantly without infinite RegExp loop and supports ETag 304", async () => {
+  const req = new Request("https://desk.minghao.si/", { method: "GET" });
+  const res = await worker.fetch(req, { SITE_URL: "https://desk.minghao.si" }, { waitUntil() {} });
+  assert.equal(res.status, 200);
+  const cc = res.headers.get("Cache-Control") || "";
+  assert.ok(cc.includes("s-maxage=86400"), `Expected CDN s-maxage header, got: ${cc}`);
+  assert.ok(cc.includes("stale-while-revalidate="), `Expected stale-while-revalidate header, got: ${cc}`);
+  const etag = res.headers.get("ETag");
+  assert.ok(etag, "Expected weak ETag on landing page");
+
+  // Verify 304 Not Modified when If-None-Match matches
+  const res304 = await worker.fetch(
+    new Request("https://desk.minghao.si/", { headers: { "If-None-Match": etag } }),
+    { SITE_URL: "https://desk.minghao.si" },
+    { waitUntil() {} }
+  );
+  assert.equal(res304.status, 304);
+
+  // Extract GRAMMAR_PRESETS + GRAMMAR_RULES + analyzeGrammar from rendered HTML and execute on every preset
+  const html = await res.text();
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/);
+  assert.ok(scriptMatch, "Expected inline landing script");
+  const scriptSrc = scriptMatch[1];
+  const rulesBlock = scriptSrc.match(/var GRAMMAR_PRESETS = [\s\S]*?function analyzeGrammar\(text\) \{[\s\S]*?return nonOverlap;\s*\}/);
+  assert.ok(rulesBlock, "Expected analyzeGrammar implementation in inline script");
+
+  const start = Date.now();
+  const stubDoc = { getElementById: () => null };
+  const runner = new Function("document", `${rulesBlock[0]}; return GRAMMAR_PRESETS.map((p) => analyzeGrammar(p));`);
+  const results = runner(stubDoc);
+  const elapsed = Date.now() - start;
+
+  assert.ok(elapsed < 100, `analyzeGrammar took too long (${elapsed}ms)`);
+  assert.equal(results.length, 4);
+  assert.ok(results.every((r) => Array.isArray(r) && r.length >= 1), "Every preset should produce >= 1 grammar finding");
+});

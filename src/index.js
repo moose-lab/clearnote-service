@@ -312,6 +312,84 @@ function cleanArray(arr) {
   return arr.slice(0, 10).map((x) => String(x || "").slice(0, 120));
 }
 
+const EDGE_CACHE_VERSION = "v2";
+
+function computeWeakEtag(str) {
+  let hash = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `W/"${EDGE_CACHE_VERSION}-${(hash >>> 0).toString(36)}-${str.length}"`;
+}
+
+async function serveEdgeCached(request, ctx, cacheKeyPath, cacheControl, buildBody) {
+  const isHead = request.method === "HEAD";
+  const edgeCache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheReq = new Request(
+    `https://cache.clearnote.internal/${EDGE_CACHE_VERSION}${cacheKeyPath}`,
+    { method: "GET" }
+  );
+
+  if (edgeCache) {
+    const cached = await edgeCache.match(cacheReq);
+    if (cached) {
+      const etag = cached.headers.get("ETag");
+      const ifNoneMatch = request.headers.get("If-None-Match");
+      const hitHeaders = new Headers(cached.headers);
+      hitHeaders.set("X-Edge-Cache", "HIT");
+      if (etag && ifNoneMatch && ifNoneMatch === etag) {
+        return new Response(null, { status: 304, headers: hitHeaders });
+      }
+      return new Response(isHead ? null : cached.body, {
+        status: cached.status,
+        headers: hitHeaders
+      });
+    }
+  }
+
+  const built = buildBody();
+  if (!built) return null;
+
+  const headers = new Headers(built.headers || {});
+  headers.set("Cache-Control", cacheControl);
+  headers.set("Vary", "Accept-Encoding");
+  if (!headers.has("ETag") && typeof built.body === "string") {
+    headers.set("ETag", computeWeakEtag(built.body));
+  }
+
+  const ifNoneMatch = request.headers.get("If-None-Match");
+  const etag = headers.get("ETag");
+
+  if (edgeCache) {
+    const cacheHeaders = new Headers(headers);
+    const toStore = new Response(built.body, { status: built.status || 200, headers: cacheHeaders });
+    ctx?.waitUntil?.(edgeCache.put(cacheReq, toStore));
+  }
+
+  headers.set("X-Edge-Cache", "MISS");
+  if (etag && ifNoneMatch && ifNoneMatch === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(isHead ? null : built.body, {
+    status: built.status || 200,
+    headers
+  });
+}
+
+function minifyHtmlLight(html) {
+  return html
+    .replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => {
+      const compact = css
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\s*([{}:;,>])\s*/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+      return `<style>${compact}</style>`;
+    })
+    .replace(/>\n[ \t]+</g, "><");
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -438,31 +516,85 @@ export default {
     }
 
     if ((request.method === "GET" || request.method === "HEAD") && pathname === "/") {
-      const html = renderLandingHtml(url, env);
-      return new Response(request.method === "HEAD" ? null : html, {
-        headers: {
-          ...SECURITY_HEADERS,
-          "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "public, max-age=300"
-        }
-      });
+      const hostBucket = url.hostname.toLowerCase();
+      const envSig = [
+        env?.SITE_URL || "",
+        env?.GSC_VERIFICATION || "",
+        env?.BING_VERIFICATION || "",
+        env?.CF_ANALYTICS_TOKEN || "",
+        env?.GA4_MEASUREMENT_ID || ""
+      ].join("|");
+      const cacheKeyPath = `/landing/${encodeURIComponent(hostBucket)}/${computeWeakEtag(envSig).replace(/[^a-zA-Z0-9_-]/g, "")}`;
+      return await serveEdgeCached(
+        request,
+        ctx,
+        cacheKeyPath,
+        "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+        () => ({
+          status: 200,
+          body: minifyHtmlLight(renderLandingHtml(url, env)),
+          headers: {
+            ...SECURITY_HEADERS,
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        })
+      );
     }
 
     const seoResponse = handleSeoRoute(request, url, env);
     if (seoResponse) {
+      const edgeCache = typeof caches !== "undefined" ? caches.default : null;
+      if (edgeCache && request.method === "GET" && seoResponse.status === 200) {
+        const assetCacheReq = new Request(
+          `https://cache.clearnote.internal/${EDGE_CACHE_VERSION}/seo${pathname}`,
+          { method: "GET" }
+        );
+        const cachedAsset = await edgeCache.match(assetCacheReq);
+        if (cachedAsset) {
+          const hitHeaders = new Headers(cachedAsset.headers);
+          hitHeaders.set("X-Edge-Cache", "HIT");
+          return new Response(cachedAsset.body, { status: 200, headers: hitHeaders });
+        }
+        const assetHeaders = new Headers(seoResponse.headers);
+        assetHeaders.set(
+          "Cache-Control",
+          "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"
+        );
+        assetHeaders.set("Vary", "Accept-Encoding");
+        const buf = await seoResponse.arrayBuffer();
+        ctx?.waitUntil?.(
+          edgeCache.put(
+            assetCacheReq,
+            new Response(buf, { status: 200, headers: new Headers(assetHeaders) })
+          )
+        );
+        assetHeaders.set("X-Edge-Cache", "MISS");
+        return new Response(buf, { status: 200, headers: assetHeaders });
+      }
       return seoResponse;
     }
 
     if (
-      request.method === "GET" &&
+      (request.method === "GET" || request.method === "HEAD") &&
       (pathname === "/privacy" || pathname === "/privacy/" || pathname === "/privacy-policy.html")
     ) {
-      return new Response(PRIVACY_HTML, {
-        headers: {
-          ...SECURITY_HEADERS,
-          "Content-Type": "text/html; charset=utf-8"
-        }
-      });
+      return await serveEdgeCached(
+        request,
+        ctx,
+        "/privacy",
+        "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800",
+        () => ({
+          status: 200,
+          body: minifyHtmlLight(PRIVACY_HTML),
+          headers: {
+            ...SECURITY_HEADERS,
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        })
+      );
     }
 
     if (request.method === "GET" && pathname === "/health") {

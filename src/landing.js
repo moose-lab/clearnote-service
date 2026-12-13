@@ -1551,11 +1551,18 @@ ${faqHtml}
       function analyzeGrammar(text) {
         var matches = [];
         GRAMMAR_RULES.forEach(function (rule) {
-          rule.re.lastIndex = 0;
+          var scanRe = new RegExp(rule.re.source, "gi");
+          var singleRe = new RegExp(rule.re.source, "i");
           var m;
-          while ((m = rule.re.exec(text)) !== null) {
+          var guard = 0;
+          while ((m = scanRe.exec(text)) !== null) {
+            if (++guard > 50) break;
             var orig = m[0];
-            var repl = orig.replace(rule.re, rule.replacement);
+            if (!orig) {
+              scanRe.lastIndex += 1;
+              continue;
+            }
+            var repl = orig.replace(singleRe, rule.replacement);
             if (/^[A-Z]/.test(orig) && repl.length) {
               repl = repl.charAt(0).toUpperCase() + repl.slice(1);
             }
