@@ -1,0 +1,10 @@
+.DS_Store
+.wrangler/
+node_modules/
+*.log
+.dev.vars
+.env
+.env.*
+
+# Contains live ADMIN_KEY and site verification tokens; use wrangler.toml.example as template
+wrangler.toml

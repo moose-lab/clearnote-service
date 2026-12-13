@@ -1,0 +1,22 @@
+name = "clearnote-service"
+account_id = "<YOUR_CLOUDFLARE_ACCOUNT_ID>"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+routes = [
+  { pattern = "desk.minghao.si", custom_domain = true }
+]
+
+[vars]
+ADMIN_KEY = "<CHANGE_ME_STRONG_ADMIN_KEY>"
+SITE_URL = "https://desk.minghao.si"
+GSC_VERIFICATION = ""
+BING_VERIFICATION = ""
+INDEXNOW_KEY = ""
+CF_ANALYTICS_TOKEN = ""
+GA4_MEASUREMENT_ID = ""
+
+[[kv_namespaces]]
+binding = "SURVEY_KV"
+id = "<YOUR_KV_NAMESPACE_ID>"
