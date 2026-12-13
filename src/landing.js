@@ -471,6 +471,16 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       gap: 14px 18px;
       margin-bottom: 18px;
     }
+    .hero-cta-note {
+      margin: -8px 0 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .hero-cta-note strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
     .cta-note {
       display: inline-flex;
       align-items: center;
@@ -1337,10 +1347,13 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
               data-cta="cws-hero"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-              <span>直达 Chrome 商店一键安装（免费）</span>
+              <span>免费添加到 Chrome ↗</span>
             </a>
             <a class="hero-try-link" href="#playground" data-cta="try-demo-hero">↓ 现场试改一句</a>
           </div>
+          <p class="hero-cta-note">
+            点击将打开 <strong>Chrome 官方应用商店</strong> → 点「添加至 Chrome」确认即装好（遵循 Chrome 安全规范，绝无静默安装）
+          </p>
 
           <div class="kw-strip" aria-label="核心场景关键词">
             <span class="kw-chip">X / Reddit 英文翻译</span>
@@ -1743,14 +1756,14 @@ ${faqHtml}
         <div class="bottom-cta">
           <h2>让每天的英文邮件、Slack 与文档更轻松</h2>
           <p>免费开源、零配置即装即用。现在就把轻译 ClearNote 添加到你的 Chrome 浏览器。</p>
-          <div class="cta-group" style="margin-bottom:0;">
+          <div class="cta-group" style="margin-bottom:10px;">
             <a
               class="btn btn-primary btn-lg"
               href="${CHROME_WEB_STORE_URL}"
               target="_blank"
               rel="noopener noreferrer"
               data-cta="cws-footer"
-            >一键添加到 Chrome（免费）</a>
+            >免费添加到 Chrome ↗</a>
             <a
               class="btn btn-ghost btn-lg"
               href="${GITHUB_REPO_URL}"
@@ -1759,6 +1772,7 @@ ${faqHtml}
               data-cta="github-footer"
             >查看 GitHub 源码</a>
           </div>
+          <p style="margin:0;font-size:12.5px;color:var(--ink-muted);">将打开 Chrome 官方商店页 → 点击「添加至 Chrome」确认即可开启使用</p>
         </div>
       </div>
     </section>

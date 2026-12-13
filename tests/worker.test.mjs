@@ -76,7 +76,8 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.match(html, /<title>轻译 ClearNote — 英文办公翻译与中式英语语法纠错 Chrome 插件<\/title>/);
   assert.match(html, /--paper:\s*#F7F5EE/);
   assert.match(html, /--marker:\s*#2A4BD7/);
-  assert.match(html, /直达 Chrome 商店一键安装/);
+  assert.match(html, /免费添加到 Chrome ↗/);
+  assert.match(html, /遵循 Chrome 安全规范/);
   assert.match(html, /X \(Twitter\)、Reddit/);
   assert.doesNotMatch(html, /data-hero-view=/);
   assert.match(html, /<link rel="canonical" href="https:\/\/desk\.minghao\.si\/" \/>/);
