@@ -1,7 +1,6 @@
 import {
   CHROME_WEB_STORE_URL,
   GITHUB_REPO_URL,
-  GITHUB_ZIP_URL,
   AUTHOR_URL,
   getSiteUrl,
   isCanonicalHost
@@ -1032,14 +1031,12 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
             target="_blank"
             rel="noopener noreferrer"
             data-cta="cws-hero"
-          >Chrome 应用商店一键安装（免费）</a>
+          >一键添加到 Chrome（免费）</a>
           <a
             class="btn btn-secondary btn-lg"
-            href="${GITHUB_ZIP_URL}"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="zip-hero"
-          >国内直连 ZIP 下载（v1.0.2 · 30 秒加载）</a>
+            href="#playground"
+            data-cta="try-demo-hero"
+          >先在线试一句 ↓</a>
         </div>
 
         <div class="trust-row">
@@ -1054,24 +1051,6 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
             data-cta="github-hero"
           >GitHub 完整开源代码可审计</a>
         </div>
-
-        <details class="zip-guide">
-          <summary>无法访问 Chrome 应用商店？查看 3 步国内 ZIP 离线加载指南（30 秒完成）</summary>
-          <div class="zip-steps">
-            <div class="zip-step">
-              <div><span class="step-num">1</span><strong>下载并解压</strong></div>
-              <p style="margin:6px 0 0;">点击上方「国内直连 ZIP 下载」获取 <code>clearnote-extension-v1.0.2.zip</code> 并解压到本地文件夹。</p>
-            </div>
-            <div class="zip-step">
-              <div><span class="step-num">2</span><strong>打开扩展管理页</strong></div>
-              <p style="margin:6px 0 0;">在 Chrome / Edge 地址栏输入 <code>chrome://extensions/</code>，开启右上角<strong>「开发者模式」</strong>。</p>
-            </div>
-            <div class="zip-step">
-              <div><span class="step-num">3</span><strong>加载已解压目录</strong></div>
-              <p style="margin:6px 0 0;">点击左上角<strong>「加载已解压的扩展程序」</strong>，选中刚解压的目录即可立即使用。</p>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
@@ -1424,14 +1403,7 @@ ${faqHtml}
               target="_blank"
               rel="noopener noreferrer"
               data-cta="cws-footer"
-            >Chrome 应用商店一键安装（免费）</a>
-            <a
-              class="btn btn-secondary btn-lg"
-              href="${GITHUB_ZIP_URL}"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="zip-footer"
-            >国内直连 ZIP 下载（v1.0.2）</a>
+            >一键添加到 Chrome（免费）</a>
             <a
               class="btn btn-ghost btn-lg"
               href="${GITHUB_REPO_URL}"

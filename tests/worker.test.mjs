@@ -82,9 +82,10 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   const h1Matches = html.match(/<h1[\s>]/g) || [];
   assert.equal(h1Matches.length, 1);
 
-  // CTAs & viral share
+  // CTAs & viral share (Chrome Web Store one-click install only, no manual ZIP CTA)
   assert.match(html, /https:\/\/chromewebstore\.google\.com\/detail\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.match(html, /clearnote-extension-v1\.0\.2\.zip/);
+  assert.doesNotMatch(html, /data-cta="zip-/);
+  assert.doesNotMatch(html, /clearnote-extension-v1\.0\.2\.zip/);
   assert.match(html, /data-share="copy-pitch"/);
   assert.match(html, /data-share="copy-url"/);
   assert.match(html, /data-share="x"/);
