@@ -109,7 +109,10 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.ok(software, "SoftwareApplication node must exist");
   assert.equal(software.url, "https://desk.minghao.si/");
   assert.ok(faq, "FAQPage node must exist");
-  assert.equal(faq.mainEntity.length, 6);
+  assert.equal(faq.mainEntity.length, 7);
+  assert.equal(software.author.name, "Li Minghao");
+  assert.match(html, /clearnote\.app/);
+  assert.match(html, /现已可用/);
 });
 
 test("GET https://clearnote-service.moosemosse19.workers.dev/ returns noindex, follow with canonical desk.minghao.si", async () => {
@@ -140,6 +143,8 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   const robotsTxt = await robotsRes.text();
   assert.match(robotsTxt, /Disallow: \/admin\//);
   assert.match(robotsTxt, /Disallow: \/api\//);
+  assert.match(robotsTxt, /User-agent: OAI-SearchBot/);
+  assert.match(robotsTxt, /User-agent: Claude-SearchBot/);
   assert.match(robotsTxt, /Sitemap: https:\/\/desk\.minghao\.si\/sitemap\.xml/);
 
   const sitemapRes = await worker.fetch(new Request("https://desk.minghao.si/sitemap.xml"), env, {});
@@ -154,6 +159,8 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   assert.match(llmsRes.headers.get("Content-Type") || "", /text\/plain/i);
   const llmsTxt = await llmsRes.text();
   assert.match(llmsTxt, /https:\/\/desk\.minghao\.si\//);
+  assert.match(llmsTxt, /Li Minghao/);
+  assert.match(llmsTxt, /clearnote\.app/);
   assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/clearnote-.*\/opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(llmsTxt, /github\.com\/moose-lab\/clearnote-extension/);
 

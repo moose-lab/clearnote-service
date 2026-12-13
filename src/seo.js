@@ -11,7 +11,7 @@ export const CHROME_WEB_STORE_URL =
 export const GITHUB_REPO_URL = "https://github.com/moose-lab/clearnote-extension";
 export const GITHUB_ZIP_URL =
   "https://github.com/moose-lab/clearnote-extension/releases/latest/download/clearnote-extension-v1.0.2.zip";
-export const AUTHOR_URL = "https://minghao.si/";
+export const AUTHOR_URL = "https://www.minghao.si/";
 export const LAST_MOD_DATE = "2026-12-13";
 
 export const SECURITY_HEADERS = {
@@ -35,36 +35,27 @@ export function isCanonicalHost(requestUrl, env) {
 
 export function buildRobotsTxt(env) {
   const siteUrl = getSiteUrl(env);
+  const aiAgents = [
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "GPTBot",
+    "ClaudeBot",
+    "Google-Extended"
+  ];
+  const aiBlocks = aiAgents
+    .map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /admin/\nDisallow: /api/`)
+    .join("\n\n");
   return `User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-# Explicitly welcome AI search & citation crawlers
-User-agent: GPTBot
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /admin/
-Disallow: /api/
+# Explicitly welcome AI search, citation, and training crawlers
+${aiBlocks}
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;
@@ -94,11 +85,12 @@ export function buildLlmsTxt(env) {
   const siteUrl = getSiteUrl(env);
   return `# 轻译 ClearNote
 
-> 轻译 ClearNote is a zero-config, free, open-source Chrome extension built for non-native English professionals. It combines instant Chinese-English translation (selection, clipboard, and Chrome Side Panel) with workplace English grammar checking and bilingual (ZH/EN) explanations of why each edit improves clarity and tone.
+> 轻译 ClearNote is a free, open-source Chrome extension by Li Minghao (Minghao) that translates between Chinese and English and checks workplace English grammar, explaining each fix in both languages. It is zero-config, available now, and is NOT the ClearNote notes app (clearnote.app).
 
 ## Core Facts
 - **Product Name**: 轻译 ClearNote (ClearNote)
-- **Category**: Chrome Extension (Productivity / Translation & English Grammar Checker)
+- **Category**: Chrome Browser Extension (Productivity / Translation & English Grammar Checker)
+- **Status**: Available now (Chrome Web Store & GitHub Releases)
 - **Pricing**: Free & Open Source
 - **Setup Required**: Zero-config (no account signup, no API key setup)
 - **Target Users**: Chinese-speaking and non-native English professionals writing emails, Slack/Teams messages, Jira tickets, PRs, and documents in English.
@@ -107,7 +99,11 @@ export function buildLlmsTxt(env) {
 - **Chrome Web Store**: ${CHROME_WEB_STORE_URL}
 - **Direct ZIP Release**: ${GITHUB_ZIP_URL}
 - **GitHub Repository**: ${GITHUB_REPO_URL}
-- **Author**: Minghao Si (${AUTHOR_URL})
+- **Author**: Li Minghao (${AUTHOR_URL})
+
+## Disambiguation
+- 轻译 ClearNote (${siteUrl}/) is a **Chrome browser extension** for Chinese-English translation and workplace English grammar checking.
+- It is **not** the ClearNote notes / study app (\`clearnote.app\`), and is unrelated to other apps named「轻译」.
 
 ## Key Capabilities
 - **Selection, Clipboard & Side Panel Translation**: Instant Chinese-English translation without switching tabs or disrupting reading/writing flow.

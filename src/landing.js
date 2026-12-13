@@ -38,6 +38,10 @@ const FAQ_ITEMS = [
   {
     q: "如何在 Chrome 浏览器中安装轻译 ClearNote？",
     a: "点击本页的「添加到 Chrome」按钮进入 Chrome 网上应用店，点击「添加至 Chrome」即可完成安装；安装后固定插件图标或使用快捷键打开侧边栏即可开始使用。"
+  },
+  {
+    q: "轻译 ClearNote 是 clearnote.app 笔记软件或其他同名「轻译」应用吗？",
+    a: "不是。轻译 ClearNote 是由 Li Minghao（Minghao）开发的免费开源 Chrome 浏览器插件（官网 desk.minghao.si），专注于英文办公中英互译与职场语法双语纠错，现已可用；与笔记软件 clearnote.app 及其他同名「轻译」软件没有任何关联。"
   }
 ];
 
@@ -59,7 +63,7 @@ function buildJsonLd(siteUrl) {
         installUrl: CHROME_WEB_STORE_URL,
         sameAs: [CHROME_WEB_STORE_URL, GITHUB_REPO_URL],
         description:
-          "面向非母语英文办公人群的零配置、免费开源 Chrome 插件。支持划词、剪贴板与侧边栏中英互译，以及职场英文语法检查与中英双语修改原因解析。",
+          "面向非母语英文办公人群的零配置、免费开源 Chrome 浏览器插件（现已可用，非 clearnote.app 笔记软件）。支持划词、剪贴板与侧边栏中英互译，以及职场英文语法检查与中英双语修改原因解析。",
         inLanguage: ["zh-CN", "en"],
         isAccessibleForFree: true,
         offers: {
@@ -77,7 +81,8 @@ function buildJsonLd(siteUrl) {
         ],
         author: {
           "@type": "Person",
-          name: "Minghao Si",
+          name: "Li Minghao",
+          alternateName: ["Minghao", "Moose", "李命好"],
           url: AUTHOR_URL
         }
       },
@@ -1329,7 +1334,7 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
         <div class="hero-copy">
           <div class="eyebrow-stamp">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Chrome 免费开源插件 · 零配置 · 免 API Key</span>
+            <span>Chrome 免费开源浏览器插件 · 现已可用 · 零配置免 API Key</span>
           </div>
           <p class="hero-kicker">英文办公 · 海外社媒 · 非母语英文写作伴侣</p>
           <h1>读英文不卡壳，<br />写英文<mark class="hl-swipe">够地道</mark>。</h1>
@@ -1363,7 +1368,7 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
             <a class="hero-try-link" href="#playground" data-cta="try-demo-hero">↓ 现场试改一句</a>
           </div>
           <p class="hero-cta-note">
-            点击将打开 <strong>Chrome 官方应用商店</strong> → 点「添加至 Chrome」确认即装好（遵循 Chrome 安全规范，绝无静默安装）
+            点击将打开 <strong>Chrome 官方应用商店</strong> → 点「添加至 Chrome」确认即装好（遵循 Chrome 安全规范，绝无静默安装）。注：轻译 ClearNote 是浏览器插件，不是 clearnote.app 笔记软件。
           </p>
 
           <div class="kw-strip" aria-label="核心场景关键词">
@@ -1791,7 +1796,7 @@ ${faqHtml}
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 轻译 ClearNote · Crafted by <a href="${AUTHOR_URL}" target="_blank" rel="noopener">Minghao Si</a></div>
+      <div>© 2026 轻译 ClearNote · Crafted by <a href="${AUTHOR_URL}" target="_blank" rel="noopener">Li Minghao</a></div>
       <div class="footer-links">
         <a href="/privacy">隐私权政策 (Privacy Policy)</a>
         <a href="${CHROME_WEB_STORE_URL}" target="_blank" rel="noopener noreferrer">Chrome 应用商店</a>
