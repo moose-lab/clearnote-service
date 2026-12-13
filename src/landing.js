@@ -301,7 +301,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 64px;
+      min-height: 54px;
     }
     .brand-link {
       display: inline-flex;
@@ -355,7 +355,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       white-space: nowrap;
     }
     .btn-sm { padding: 7px 14px; font-size: 13.5px; box-shadow: 2px 2px 0 var(--ink); }
-    .btn-lg { padding: 14px 24px; font-size: 16px; }
+    .btn-lg { padding: 12px 22px; font-size: 15.5px; }
     .btn-primary {
       background: var(--marker);
       color: #FFFFFF;
@@ -396,15 +396,18 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       outline-offset: 3px;
     }
 
-    /* New York Editorial Paper-Doodle Hero */
+    /* New York Editorial Paper-Doodle Hero (Full-Screen Above-the-Fold Fit) */
     .hero {
-      padding: 56px 0 44px;
+      padding: clamp(18px, 2.6vh, 32px) 0 clamp(18px, 2.6vh, 28px);
       position: relative;
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - 54px);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.94fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.92fr);
+      gap: clamp(24px, 3.2vw, 42px);
       align-items: center;
     }
     .hero-copy {
@@ -413,35 +416,35 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     .eyebrow-stamp {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
+      gap: 7px;
+      padding: 4px 12px;
       background: #FFFFFF;
       border: 2px solid var(--ink);
       border-radius: var(--radius-sketch-b);
       box-shadow: 2px 2px 0 var(--ink);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
     .eyebrow-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--marker);
       display: inline-block;
     }
     .hero-kicker {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--marker);
-      margin: 0 0 10px;
+      margin: 0 0 6px;
     }
     .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.14;
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.1vw, 48px);
+      line-height: 1.13;
       letter-spacing: -0.03em;
       color: var(--ink);
       font-weight: 900;
@@ -454,10 +457,10 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       color: var(--ink);
     }
     .hero-lead {
-      margin: 0 0 26px;
+      margin: 0 0 18px;
       max-width: 560px;
-      font-size: 17px;
-      line-height: 1.76;
+      font-size: 15.5px;
+      line-height: 1.65;
       color: var(--ink-muted);
     }
     .hero-lead strong {
@@ -468,13 +471,13 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 18px;
-      margin-bottom: 18px;
+      gap: 12px 16px;
+      margin-bottom: 10px;
     }
     .hero-cta-note {
-      margin: -8px 0 16px;
-      font-size: 12.5px;
-      line-height: 1.55;
+      margin: 0 0 12px;
+      font-size: 12px;
+      line-height: 1.5;
       color: var(--ink-muted);
     }
     .hero-cta-note strong {
@@ -485,7 +488,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--marker);
     }
@@ -493,7 +496,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink);
       border-bottom: 2px dashed var(--ink);
@@ -506,14 +509,14 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     .kw-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 22px 0 14px;
+      gap: 6px;
+      margin: 0 0 10px;
     }
     .kw-chip {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
-      font-size: 12.5px;
+      padding: 3px 10px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink);
       background: #FFFFFF;
@@ -524,8 +527,8 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
-      font-size: 13px;
+      gap: 6px 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
     .trust-row a { color: var(--ink-muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -533,26 +536,26 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
 
     .hero-scenes {
       list-style: none;
-      margin: 0 0 24px;
+      margin: 0 0 16px;
       padding: 0;
       display: grid;
-      gap: 9px;
+      gap: 7px;
       max-width: 560px;
     }
     .hero-scenes li {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      font-size: 15.5px;
-      line-height: 1.62;
+      gap: 9px;
+      font-size: 14.5px;
+      line-height: 1.52;
       color: var(--ink-muted);
     }
     .scene-tag {
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
-      font-size: 12.5px;
+      padding: 1px 8px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink);
       background: #FFFFFF;
@@ -565,23 +568,23 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     .scene-tag.yellow { background: var(--sticky); color: var(--ink); }
     .hero-scenes strong { color: var(--ink); font-weight: 700; }
 
-    /* Right Column: Dual Expanded Paper-Doodle Cards (No Tabs) */
+    /* Right Column: Dual Expanded Paper-Doodle Cards (Compact Above-the-Fold Fit) */
     .hero-stage {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding-top: 10px;
+      gap: 16px;
+      padding-top: 8px;
     }
     .paper-card-wrap {
       position: relative;
     }
     .washi-tape {
       position: absolute;
-      top: -12px;
+      top: -10px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 96px;
-      height: 22px;
+      width: 84px;
+      height: 18px;
       background: var(--tape-yellow);
       border: 1px solid rgba(28, 28, 28, 0.16);
       z-index: 3;
@@ -597,7 +600,7 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       border: var(--border-sketch);
       border-radius: var(--radius-sketch-a);
       box-shadow: var(--shadow-hard);
-      padding: 18px 20px 16px;
+      padding: 14px 16px 12px;
     }
     .paper-card.alt {
       border-radius: var(--radius-sketch-b);
@@ -606,59 +609,59 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 11px;
+      gap: 8px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
       border-bottom: 1.5px dashed var(--border-light);
     }
     .paper-meta {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink);
     }
     .red-stamp {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      font-size: 11.5px;
+      padding: 1px 7px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--stamp);
-      border: 2px solid var(--stamp);
-      border-radius: 6px;
+      border: 1.5px solid var(--stamp);
+      border-radius: 5px;
       transform: rotate(-2.5deg);
       background: #FFF6F7;
     }
     .blue-stamp {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      font-size: 11.5px;
+      padding: 1px 7px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--marker);
-      border: 2px solid var(--marker);
-      border-radius: 6px;
+      border: 1.5px solid var(--marker);
+      border-radius: 5px;
       transform: rotate(1.5deg);
       background: #E8EEFF;
     }
     .paper-lines {
-      font-size: 15.5px;
-      line-height: 1.9;
+      font-size: 14.5px;
+      line-height: 1.75;
       color: var(--ink);
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
-        transparent 28px,
-        rgba(42, 75, 215, 0.11) 28px,
-        rgba(42, 75, 215, 0.11) 29px
+        transparent 25px,
+        rgba(42, 75, 215, 0.11) 25px,
+        rgba(42, 75, 215, 0.11) 26px
       );
-      padding: 2px 2px 6px;
+      padding: 2px 2px 4px;
     }
     .pen-del {
       color: var(--stamp);
       text-decoration: line-through;
       text-decoration-thickness: 2px;
       background: #FDE4E7;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
       margin-right: 3px;
     }
@@ -666,33 +669,33 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       color: #155724;
       background: var(--mint);
       border-bottom: 2px solid #2A7D3B;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       font-weight: 700;
     }
     .hero-sticky {
-      margin-top: 10px;
+      margin-top: 8px;
       background: var(--sticky);
       border: 1.5px solid var(--ink);
       border-radius: 4px 10px 4px 10px;
       box-shadow: var(--shadow-paper);
-      padding: 9px 12px;
-      font-size: 13px;
-      line-height: 1.55;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.48;
       color: var(--ink);
     }
     .hero-sticky strong {
       color: var(--marker);
     }
     .hero-trans-note {
-      margin-top: 10px;
+      margin-top: 8px;
       background: #E8EEFF;
       border: 1.5px solid var(--ink);
       border-radius: 10px 4px 10px 4px;
       box-shadow: var(--shadow-paper);
-      padding: 9px 12px;
-      font-size: 13.5px;
-      line-height: 1.58;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--ink);
       font-weight: 600;
     }
@@ -703,11 +706,15 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     }
 
     @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        display: block;
+        padding: 26px 0 24px;
+      }
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 24px;
       }
-      .hero { padding: 36px 0 32px; }
     }
 
     /* Collapsible 3-step ZIP guide */
