@@ -7,7 +7,7 @@ import {
 
 export const DEFAULT_SITE_URL = "https://desk.minghao.si";
 export const CHROME_WEB_STORE_URL =
-  "https://chromewebstore.google.com/detail/kbkgcokhfpoakggkmpmmdihneeaopfbk";
+  "https://chromewebstore.google.com/detail/clearnote-%E8%BD%BB%E8%AF%91-%C2%B7-%E8%8B%B1%E6%96%87%E5%8A%9E%E5%85%AC%E7%BF%BB%E8%AF%91%E4%B8%8E%E8%AF%AD%E6%B3%95%E4%BC%B4/opanmcahdimpefbpfghapehgladdfjkb";
 export const GITHUB_REPO_URL = "https://github.com/moose-lab/clearnote-extension";
 export const GITHUB_ZIP_URL =
   "https://github.com/moose-lab/clearnote-extension/releases/latest/download/clearnote-extension-v1.0.2.zip";

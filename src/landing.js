@@ -169,7 +169,7 @@ export function renderLandingHtml(requestUrl, env = {}) {
   <title>轻译 ClearNote — 英文办公翻译与中式英语语法纠错 Chrome 插件</title>
   <meta
     name="description"
-    content="专为英文办公打造的免费 Chrome 插件：Slack、Gmail、Teams 划词与剪贴板实时中英互译，英文邮件中式英语红笔纠错并附中文原理解析。免注册、免 API Key，3 秒一键安装即用。"
+    content="专为非母语英文用户打造的免费 Chrome 插件：覆盖 Slack/Gmail/Teams 跨国办公、X (Twitter)/Reddit 海外社媒刷帖翻译，以及英文邮件与发帖实时红笔语法纠错与中文原理解析。免注册免 API Key，一键安装。"
   />
   <meta name="robots" content="${robotsContent}" />
   <link rel="canonical" href="${canonicalUrl}" />
@@ -521,22 +521,65 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
     .trust-row a { color: var(--ink-muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .trust-row a:hover { color: var(--marker); }
 
-    /* Right Column: Paper-Doodle Proofreading Desk Card */
+    .hero-scenes {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      max-width: 560px;
+    }
+    .hero-scenes li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+    .scene-tag {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .scene-tag.blue { background: #E8EEFF; color: var(--marker-dark); border-color: var(--marker); box-shadow: 2px 2px 0 var(--marker); }
+    .scene-tag.mint { background: var(--mint); color: #155724; }
+    .scene-tag.yellow { background: var(--sticky); color: var(--ink); }
+    .hero-scenes strong { color: var(--ink); font-weight: 700; }
+
+    /* Right Column: Dual Expanded Paper-Doodle Cards (No Tabs) */
     .hero-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 10px;
+    }
+    .paper-card-wrap {
       position: relative;
-      padding-top: 14px;
     }
     .washi-tape {
       position: absolute;
-      top: 0;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 112px;
-      height: 26px;
+      width: 96px;
+      height: 22px;
       background: var(--tape-yellow);
       border: 1px solid rgba(28, 28, 28, 0.16);
       z-index: 3;
       pointer-events: none;
+    }
+    .washi-tape.blue {
+      background: var(--tape-blue);
+      transform: translateX(-50%) rotate(1.8deg);
     }
     .paper-card {
       position: relative;
@@ -544,48 +587,61 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       border: var(--border-sketch);
       border-radius: var(--radius-sketch-a);
       box-shadow: var(--shadow-hard);
-      padding: 24px 22px 20px;
+      padding: 18px 20px 16px;
+    }
+    .paper-card.alt {
+      border-radius: var(--radius-sketch-b);
     }
     .paper-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
       border-bottom: 1.5px dashed var(--border-light);
     }
     .paper-meta {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
     }
     .red-stamp {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
-      font-size: 12px;
+      padding: 2px 8px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--stamp);
       border: 2px solid var(--stamp);
       border-radius: 6px;
-      transform: rotate(-3deg);
+      transform: rotate(-2.5deg);
       background: #FFF6F7;
     }
+    .blue-stamp {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--marker);
+      border: 2px solid var(--marker);
+      border-radius: 6px;
+      transform: rotate(1.5deg);
+      background: #E8EEFF;
+    }
     .paper-lines {
-      font-size: 16px;
-      line-height: 2.05;
+      font-size: 15.5px;
+      line-height: 1.9;
       color: var(--ink);
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0,
-        transparent 31px,
-        rgba(42, 75, 215, 0.13) 31px,
-        rgba(42, 75, 215, 0.13) 32px
+        transparent 28px,
+        rgba(42, 75, 215, 0.11) 28px,
+        rgba(42, 75, 215, 0.11) 29px
       );
-      padding: 4px 2px 10px;
+      padding: 2px 2px 6px;
     }
     .pen-del {
       color: var(--stamp);
@@ -605,49 +661,35 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       font-weight: 700;
     }
     .hero-sticky {
-      margin-top: 16px;
+      margin-top: 10px;
       background: var(--sticky);
       border: 1.5px solid var(--ink);
-      border-radius: 4px 12px 4px 12px;
+      border-radius: 4px 10px 4px 10px;
       box-shadow: var(--shadow-paper);
-      padding: 12px 14px;
-      font-size: 13.5px;
-      line-height: 1.65;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.55;
       color: var(--ink);
-      transform: rotate(-0.8deg);
     }
     .hero-sticky strong {
       color: var(--marker);
     }
-    .paper-card-foot {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1.5px dashed var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-    .hero-mini-switch {
-      display: inline-flex;
-      gap: 6px;
-    }
-    .mini-tab {
+    .hero-trans-note {
+      margin-top: 10px;
+      background: #E8EEFF;
       border: 1.5px solid var(--ink);
-      background: #FFFFFF;
+      border-radius: 10px 4px 10px 4px;
+      box-shadow: var(--shadow-paper);
+      padding: 9px 12px;
+      font-size: 13.5px;
+      line-height: 1.58;
       color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+      font-weight: 600;
     }
-    .mini-tab.active {
-      background: var(--ink);
-      color: #FFFFFF;
+    .hero-trans-note .trans-arrow {
+      color: var(--marker);
+      font-weight: 800;
+      margin-right: 4px;
     }
 
     @media (max-width: 900px) {
@@ -1266,13 +1308,25 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
         <div class="hero-copy">
           <div class="eyebrow-stamp">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Chrome 免费开源插件 · v1.0.2 · 零配置即装即用</span>
+            <span>Chrome 免费开源插件 · 零配置 · 免 API Key</span>
           </div>
-          <p class="hero-kicker">英文办公翻译 · 中式英语语法纠错</p>
-          <h1>英文办公，<br />读得懂，<mark class="hl-swipe">写得地道</mark>。</h1>
-          <p class="hero-lead">
-            看 <strong>Slack、Gmail、Teams</strong> 英文消息复制即译；写英文邮件实时圈出中式英语，并用<strong>中文大白话讲清「为什么这样改」</strong>——免注册账号，免填 API Key，装上就能用。
-          </p>
+          <p class="hero-kicker">英文办公 · 海外社媒 · 非母语英文写作伴侣</p>
+          <h1>读英文不卡壳，<br />写英文<mark class="hl-swipe">够地道</mark>。</h1>
+
+          <ul class="hero-scenes" aria-label="三大高频使用场景">
+            <li>
+              <span class="scene-tag blue">跨国办公</span>
+              <span><strong>Slack、Gmail、Teams</strong> 英文消息与文档，划词或连按两次复制秒出中文。</span>
+            </li>
+            <li>
+              <span class="scene-tag yellow">海外社媒</span>
+              <span>刷 <strong>X (Twitter)、Reddit</strong> 英文长帖与评论区，侧边栏无缝伴读、顺手回帖不词穷。</span>
+            </li>
+            <li>
+              <span class="scene-tag mint">英文写作</span>
+              <span>专为<strong>非母语写作者</strong>实时标出中式英语与语法错误，并用中文讲清「为什么改」。</span>
+            </li>
+          </ul>
 
           <div class="hero-cta-wrap">
             <a
@@ -1283,20 +1337,20 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
               data-cta="cws-hero"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-              <span>免费添加到 Chrome · 3 秒开启</span>
+              <span>直达 Chrome 商店一键安装（免费）</span>
             </a>
-            <a class="hero-try-link" href="#playground" data-cta="try-demo-hero">↓ 现场试改一句中式英语</a>
+            <a class="hero-try-link" href="#playground" data-cta="try-demo-hero">↓ 现场试改一句</a>
           </div>
 
-          <div class="kw-strip" aria-label="核心办公场景">
-            <span class="kw-chip">Slack / Teams 伴读翻译</span>
-            <span class="kw-chip">Gmail 英文邮件纠错</span>
-            <span class="kw-chip">中式英语润色与原理</span>
-            <span class="kw-chip">Chrome 侧边栏双语对照</span>
+          <div class="kw-strip" aria-label="核心场景关键词">
+            <span class="kw-chip">X / Reddit 英文翻译</span>
+            <span class="kw-chip">Slack / Gmail 办公伴读</span>
+            <span class="kw-chip">非母语英文语法纠错</span>
+            <span class="kw-chip">中式英语润色</span>
           </div>
 
           <div class="trust-row">
-            <span>✓ 永久免费基础功能</span>
+            <span>✓ 免注册即装即用</span>
             <span>·</span>
             <span>✓ 零日志隐私优先</span>
             <span>·</span>
@@ -1309,38 +1363,38 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
           </div>
         </div>
 
-        <div class="hero-stage" aria-label="纸上红笔批注与即时翻译示例">
-          <div class="washi-tape" aria-hidden="true"></div>
-          <div class="paper-card">
-            <div class="paper-card-top">
-              <span class="paper-meta" id="hero-card-meta">DRAFT · GMAIL / SLACK 英文草稿</span>
-              <span class="red-stamp" id="hero-card-stamp">中式英语 -3</span>
-            </div>
-
-            <div id="hero-view-grammar">
+        <div class="hero-stage" aria-label="语法红笔批注与英中即时互译双示例">
+          <!-- Card 1: Grammar Red-Pen Proofreading (Always Expanded) -->
+          <div class="paper-card-wrap">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="paper-card">
+              <div class="paper-card-top">
+                <span class="paper-meta">✍️ 写英文 · 邮件 / 发帖语法批注</span>
+                <span class="red-stamp">红笔秒改 2 处</span>
+              </div>
               <div class="paper-lines">
-                Hi Sarah, let's <span class="pen-del">discuss about</span><span class="pen-fix">discuss</span> the Q4 roadmap <span class="pen-del">on next Monday</span><span class="pen-fix">next Monday</span>. Look forward to <span class="pen-del">hear your feedbacks</span><span class="pen-fix">hearing your feedback</span>!
+                Let's <span class="pen-del">discuss about</span><span class="pen-fix">discuss</span> this <span class="pen-del">on next Monday</span><span class="pen-fix">next Monday</span>.
               </div>
               <div class="hero-sticky">
-                <strong>💡 为什么这样改：</strong> <code>discuss</code> 是及物动词不加 <code>about</code>；<code>next Monday</code> 前不加 <code>on</code>；<code>look forward to</code> 后接 <code>-ing</code>，且 <code>feedback</code> 不可数。
+                <strong>💡 简洁解释：</strong> <code>discuss</code> 直接接内容不加 <code>about</code>；<code>next Monday</code> 前不加 <code>on</code>。
               </div>
             </div>
+          </div>
 
-            <div id="hero-view-translate" class="hidden">
+          <!-- Card 2: EN <-> ZH Stream Translation (Always Expanded) -->
+          <div class="paper-card-wrap">
+            <div class="washi-tape blue" aria-hidden="true"></div>
+            <div class="paper-card alt">
+              <div class="paper-card-top">
+                <span class="paper-meta">⚡ 读英文 · 划词 / 复制即译</span>
+                <span class="blue-stamp">X · Reddit · Slack</span>
+              </div>
               <div class="paper-lines">
-                “Hey team, could we push the design review to Thursday afternoon so we have more bandwidth to polish the deck?”
+                “Shipped a quick fix today — turns out one tiny regex was freezing the whole tab.”
               </div>
-              <div class="hero-sticky">
-                <strong>⚡ 复制即译（英 → 中）：</strong>「大家好，我们能把设计评审推迟到周四下午吗？这样我们有更充裕的时间把演示文稿打磨好。」
+              <div class="hero-trans-note">
+                <span class="trans-arrow">→</span>「今天上线了个小修复——原来是一个很小的正则把整个标签页卡死了。」
               </div>
-            </div>
-
-            <div class="paper-card-foot">
-              <div class="hero-mini-switch" role="group" aria-label="切换示例视图">
-                <button type="button" class="mini-tab active" data-hero-view="grammar">红笔语法批注</button>
-                <button type="button" class="mini-tab" data-hero-view="translate">英译中消息流</button>
-              </div>
-              <span>Cmd+C × 2 原地唤起</span>
             </div>
           </div>
         </div>
@@ -1911,31 +1965,6 @@ ${faqHtml}
           })
           .join("");
       }
-
-      // Hero Paper-Doodle Card Mini-Switch
-      var heroGrammarView = document.getElementById("hero-view-grammar");
-      var heroTranslateView = document.getElementById("hero-view-translate");
-      var heroCardMeta = document.getElementById("hero-card-meta");
-      var heroCardStamp = document.getElementById("hero-card-stamp");
-      document.querySelectorAll("[data-hero-view]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var mode = btn.getAttribute("data-hero-view");
-          var isGram = mode === "grammar";
-          document.querySelectorAll("[data-hero-view]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          if (heroGrammarView) heroGrammarView.classList.toggle("hidden", !isGram);
-          if (heroTranslateView) heroTranslateView.classList.toggle("hidden", isGram);
-          if (heroCardMeta) {
-            heroCardMeta.textContent = isGram
-              ? "DRAFT · GMAIL / SLACK 英文草稿"
-              : "INBOX · SLACK / TEAMS 英文消息流";
-          }
-          if (heroCardStamp) {
-            heroCardStamp.textContent = isGram ? "中式英语 -3" : "侧边栏秒译";
-          }
-        });
-      });
 
       // Tab switcher
       function switchTab(mode) {

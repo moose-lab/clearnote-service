@@ -76,7 +76,9 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.match(html, /<title>轻译 ClearNote — 英文办公翻译与中式英语语法纠错 Chrome 插件<\/title>/);
   assert.match(html, /--paper:\s*#F7F5EE/);
   assert.match(html, /--marker:\s*#2A4BD7/);
-  assert.match(html, /免费添加到 Chrome/);
+  assert.match(html, /直达 Chrome 商店一键安装/);
+  assert.match(html, /X \(Twitter\)、Reddit/);
+  assert.doesNotMatch(html, /data-hero-view=/);
   assert.match(html, /<link rel="canonical" href="https:\/\/desk\.minghao\.si\/" \/>/);
   assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/);
   assert.match(html, /property="og:image" content="https:\/\/desk\.minghao\.si\/og-image\.png"/);
@@ -85,8 +87,9 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   const h1Matches = html.match(/<h1[\s>]/g) || [];
   assert.equal(h1Matches.length, 1);
 
-  // CTAs & viral share (Chrome Web Store one-click install only, no manual ZIP CTA)
-  assert.match(html, /https:\/\/chromewebstore\.google\.com\/detail\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  // CTAs & viral share (Live Chrome Web Store one-click install only, no manual ZIP CTA)
+  assert.match(html, /chromewebstore\.google\.com\/detail\/clearnote-.*\/opanmcahdimpefbpfghapehgladdfjkb/);
+  assert.doesNotMatch(html, /kbkgcokhfpoakggkmpmmdihneeaopfbk/);
   assert.doesNotMatch(html, /data-cta="zip-/);
   assert.doesNotMatch(html, /clearnote-extension-v1\.0\.2\.zip/);
   assert.match(html, /data-share="copy-pitch"/);
