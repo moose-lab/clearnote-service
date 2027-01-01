@@ -6,6 +6,8 @@ import {
 } from "./og-asset.js";
 
 export const DEFAULT_SITE_URL = "https://desk.minghao.si";
+// New installs go to this listing. The older listing (opanmcahdimpefbpfghapehgladdfjkb) stays
+// published for its existing users, so never link to it here and never unpublish it.
 export const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/clearnote-%E8%BD%BB%E8%AF%91-%C2%B7-%E8%8B%B1%E6%96%87%E5%8A%9E%E5%85%AC%E7%BF%BB%E8%AF%91%E4%B8%8E%E8%AF%AD%E6%B3%95%E4%BC%B4/kbkgcokhfpoakggkmpmmdihneeaopfbk";
 export const GITHUB_REPO_URL = "https://github.com/moose-lab/clearnote-extension";

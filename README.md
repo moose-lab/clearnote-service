@@ -7,7 +7,7 @@
 1. **官方落地页（基于 `DESIGN.md` & SEO 规范构建）**：<https://desk.minghao.si/>
    - 在线交互式英文语法纠错 + 中英双语「为什么这样改」演示
    - 英文消息流实时翻译体验（直连 `/api/translate`）
-   - 多处最短路径 CTA（Chrome Web Store 一键安装 + GitHub Release ZIP 国内直连下载）
+   - 多处最短路径 CTA（统一指向 Chrome Web Store 一键安装；链接只在 `src/seo.js` 的 `CHROME_WEB_STORE_URL` 维护）
    - 病毒式分享工具栏（一键复制推荐文案、直链、X / LinkedIn 分享与 `1200×630` 品牌 OG 图）
 2. **技术 SEO 与 AI 搜索基础设施**：
    - `/robots.txt`、`/sitemap.xml`、`/llms.txt`、`/og-image.png`、`SoftwareApplication + FAQPage` JSON-LD

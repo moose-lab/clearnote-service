@@ -722,68 +722,6 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       }
     }
 
-    /* Collapsible 3-step ZIP guide */
-    .zip-guide {
-      max-width: 740px;
-      margin: 0 auto;
-      text-align: left;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-xs);
-    }
-    .zip-guide summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 13px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .zip-guide summary::-webkit-details-marker { display: none; }
-    .zip-guide summary::after {
-      content: "展开查看 ▾";
-      font-size: 12.5px;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .zip-guide[open] summary::after { content: "收起 ▴"; }
-    .zip-steps {
-      border-top: 1px solid var(--border-light);
-      padding: 16px 18px 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-    }
-    .zip-step {
-      background: var(--bg-page);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      margin-right: 6px;
-    }
-    .zip-step strong { color: var(--text-main); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.9em;

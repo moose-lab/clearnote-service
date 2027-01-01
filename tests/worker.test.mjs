@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
+// Written out instead of imported from src/seo.js, so a wrong value there fails the tests.
+const STORE_URL =
+  "https://chromewebstore.google.com/detail/clearnote-%E8%BD%BB%E8%AF%91-%C2%B7-%E8%8B%B1%E6%96%87%E5%8A%9E%E5%85%AC%E7%BF%BB%E8%AF%91%E4%B8%8E%E8%AF%AD%E6%B3%95%E4%BC%B4/kbkgcokhfpoakggkmpmmdihneeaopfbk";
+const OLD_LISTING_ID = "opanmcahdimpefbpfghapehgladdfjkb";
+
 test("POST /api/translate proxies via POST to upstream and handles fallback cleanly", async () => {
   const origFetch = globalThis.fetch;
   const upstreamCalls = [];
@@ -89,8 +94,6 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.equal(h1Matches.length, 1);
 
   // CTAs & viral share (Live Chrome Web Store one-click install only, no manual ZIP CTA)
-  assert.match(html, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(html, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.doesNotMatch(html, /data-cta="zip-/);
   assert.doesNotMatch(html, /clearnote-extension-v1\.0\.2\.zip/);
   assert.match(html, /data-share="copy-pitch"/);
@@ -113,6 +116,48 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.equal(software.author.name, "Li Minghao");
   assert.match(html, /clearnote\.app/);
   assert.match(html, /现已可用/);
+});
+
+test("Every public Chrome Web Store link is exactly the current listing URL", async () => {
+  const getText = async (path) => {
+    const res = await worker.fetch(
+      new Request(`https://desk.minghao.si${path}`),
+      { SITE_URL: "https://desk.minghao.si" },
+      { waitUntil() {} }
+    );
+    assert.equal(res.status, 200, path);
+    const text = await res.text();
+    assert.ok(!text.includes(OLD_LISTING_ID), `${path} must not link to the old listing`);
+    return text;
+  };
+
+  // Exact counts, so a store link that is removed or pointed at another site also fails.
+  const expectedLinkCounts = {
+    "/": 6,
+    "/support": 2,
+    "/support?from=clearnote": 2,
+    "/privacy": 1,
+    "/terms": 1
+  };
+  for (const [path, count] of Object.entries(expectedLinkCounts)) {
+    const html = await getText(path);
+    const storeLinks = [...html.matchAll(/href="([^"]*chromewebstore\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(storeLinks, Array(count).fill(STORE_URL), path);
+  }
+
+  const landingHtml = await getText("/");
+  const ctaTags = landingHtml.match(/<a\b[^>]*data-cta="cws-[^>]*>/g) || [];
+  assert.equal(ctaTags.length, 5);
+  for (const tag of ctaTags) assert.ok(tag.includes(`href="${STORE_URL}"`), tag);
+
+  const jsonLd = JSON.parse(landingHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const software = jsonLd["@graph"].find((n) => n["@type"] === "SoftwareApplication");
+  assert.equal(software.downloadUrl, STORE_URL);
+  assert.equal(software.installUrl, STORE_URL);
+  assert.ok(software.sameAs.includes(STORE_URL));
+
+  const llmsLines = (await getText("/llms.txt")).split("\n");
+  assert.ok(llmsLines.includes(`- **Chrome Web Store**: ${STORE_URL}`));
 });
 
 test("GET https://clearnote-service.moosemosse19.workers.dev/ returns noindex, follow with canonical desk.minghao.si", async () => {
@@ -163,8 +208,6 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   assert.match(llmsTxt, /https:\/\/desk\.minghao\.si\//);
   assert.match(llmsTxt, /Li Minghao/);
   assert.match(llmsTxt, /clearnote\.app/);
-  assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(llmsTxt, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(llmsTxt, /github\.com\/moose-lab\/clearnote-extension/);
 
   const ogPngRes = await worker.fetch(new Request("https://desk.minghao.si/og-image.png"), env, {});
@@ -189,23 +232,14 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   const privacyRes = await worker.fetch(new Request("https://desk.minghao.si/privacy"), env, {});
   assert.equal(privacyRes.status, 200);
   assert.match(privacyRes.headers.get("Content-Type") || "", /text\/html/i);
-  const privacyHtml = await privacyRes.text();
-  assert.match(privacyHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(privacyHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const supportRes = await worker.fetch(new Request("https://desk.minghao.si/support"), env, {});
   assert.equal(supportRes.status, 200);
   assert.match(supportRes.headers.get("Content-Type") || "", /text\/html/i);
-  const supportHtml = await supportRes.text();
-  assert.match(supportHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(supportHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const termsRes = await worker.fetch(new Request("https://desk.minghao.si/terms"), env, {});
   assert.equal(termsRes.status, 200);
   assert.match(termsRes.headers.get("Content-Type") || "", /text\/html/i);
-  const termsHtml = await termsRes.text();
-  assert.match(termsHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(termsHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const healthRes = await worker.fetch(new Request("https://desk.minghao.si/health"), env, {});
   assert.equal(healthRes.status, 200);
@@ -313,8 +347,6 @@ test("GET /support renders a one-field problem form, source label, FAQ, and cont
   assert.match(sourcedHtml, /联系邮箱（选填）/);
   assert.match(sourcedHtml, /id="support-feedback-form"/);
   assert.match(sourcedHtml, /常见问题与快速排查/);
-  assert.match(sourcedHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
-  assert.doesNotMatch(sourcedHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(sourcedHtml, /GitHub Issues \(moose-lab\/clearnote-extension\)/);
   assert.match(sourcedHtml, /@liminghao001/);
   assert.doesNotMatch(sourcedHtml, /请选择问题类型|问题分类|feedback type|category/i);
