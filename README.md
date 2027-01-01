@@ -14,7 +14,9 @@
    - 域名防重复收录：`desk.minghao.si` 返回 `index, follow`，`*.workers.dev` 自动返回 `noindex, follow` 且 canonical 指向 `https://desk.minghao.si/`
 3. **无日志边缘翻译网关**：`POST https://desk.minghao.si/api/translate`
 4. **隐私权政策页**：<https://desk.minghao.si/privacy>
-5. **早期用户调研回收**：`POST /api/survey`
+5. **支持与帮助页**：<https://desk.minghao.si/support>（落地页入口带 `?from=clearnote`，可提交一栏问题反馈）
+6. **使用条款页**：<https://desk.minghao.si/terms>
+7. **早期用户调研回收**：`POST /api/survey`（插件问卷与落地页问题反馈共用；问题反馈用 `preferredPlan=problem-report:<source>` 区分）
 
 ## 接入 SEO 管理与分析工具
 

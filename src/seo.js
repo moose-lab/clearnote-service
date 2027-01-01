@@ -12,7 +12,7 @@ export const GITHUB_REPO_URL = "https://github.com/moose-lab/clearnote-extension
 export const GITHUB_ZIP_URL =
   "https://github.com/moose-lab/clearnote-extension/releases/latest/download/clearnote-extension-v1.0.2.zip";
 export const AUTHOR_URL = "https://www.minghao.si/";
-export const LAST_MOD_DATE = "2026-12-13";
+export const LAST_MOD_DATE = "2027-01-01";
 
 export const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
@@ -77,6 +77,18 @@ export function buildSitemapXml(env) {
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>${siteUrl}/support</loc>
+    <lastmod>${LAST_MOD_DATE}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${siteUrl}/terms</loc>
+    <lastmod>${LAST_MOD_DATE}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>
 `;
 }
@@ -96,6 +108,8 @@ export function buildLlmsTxt(env) {
 - **Target Users**: Chinese-speaking and non-native English professionals writing emails, Slack/Teams messages, Jira tickets, PRs, and documents in English.
 - **Official Website**: ${siteUrl}/
 - **Privacy Policy**: ${siteUrl}/privacy
+- **Support & FAQ**: ${siteUrl}/support
+- **Terms of Use**: ${siteUrl}/terms
 - **Chrome Web Store**: ${CHROME_WEB_STORE_URL}
 - **Direct ZIP Release**: ${GITHUB_ZIP_URL}
 - **GitHub Repository**: ${GITHUB_REPO_URL}

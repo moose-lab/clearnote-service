@@ -1,5 +1,7 @@
 import { renderLandingHtml } from "./landing.js";
 import { handleSeoRoute, SECURITY_HEADERS } from "./seo.js";
+import { renderSupportHtml, PROBLEM_REPORT_PLAN_PREFIX, normalizeProductSource } from "./support.js";
+import { renderPrivacyHtml, renderTermsHtml } from "./legal-pages.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -221,84 +223,6 @@ async function workerTranslateMyMemory(text, sourceLang, targetLang) {
   };
 }
 
-const PRIVACY_HTML = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy · 轻译 ClearNote Chrome Extension</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
-      background: #f6f7f5;
-      color: #18221f;
-      line-height: 1.78;
-      padding: 40px 20px 80px;
-      margin: 0;
-    }
-    .card {
-      max-width: 780px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #e3e8e5;
-      border-radius: 18px;
-      padding: 36px 40px;
-    }
-    h1 { font-size: 26px; margin-top: 0; color: #125e4b; }
-    h2 { font-size: 18px; margin-top: 26px; color: #18221f; }
-    p, li { font-size: 15px; color: #374151; }
-    hr { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
-    .meta { color: #6b7280; font-size: 13.5px; }
-    a { color: #177961; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <p style="margin-bottom:16px;"><a href="/">← 返回轻译 ClearNote 首页</a></p>
-    <h1>轻译 ClearNote 隐私政策 (Privacy Policy)</h1>
-    <p class="meta">生效与最后更新日期 / Last Updated: 2026-11-23</p>
-
-    <h2>1. 数据处理原则</h2>
-    <p>
-      「轻译 ClearNote」（以下简称“本扩展”）是一款面向日常英文办公的浏览器翻译与语法纠错工具。我们坚持<strong>数据最小化与本地优先</strong>原则：本扩展无需注册账号，不会收集、存储或出售您的个人身份信息、账号密码或网页浏览历史记录。
-    </p>
-
-    <h2>2. 剪贴板与输入文本的使用说明</h2>
-    <ul>
-      <li>仅当您主动在插件文本框中输入/粘贴文字、在网页中选中文本唤起翻译卡片、或开启「自动读取剪贴板翻译」功能时，本扩展才会读取相应的待翻译或待检查文本。</li>
-      <li>上述文本仅用于通过 HTTPS 实时发送至机器翻译服务（ClearNote 无日志边缘翻译网关 / Google Translate / MyMemory）或语法检查服务（LanguageTool API）以返回翻译与语法解析结果，我们的服务器不会记录或持久化存储您的日常翻译文本。</li>
-      <li>最近查看的少量翻译记录与界面习惯设置仅保存在您浏览器本地存储（<code>chrome.storage.local</code>）中，您可随时一键清空或关闭相关开关。</li>
-    </ul>
-
-    <h2>3. 自愿参与的产品需求调研问卷</h2>
-    <p>
-      仅当您主动在插件内点击并提交「AI 进阶功能需求征集」投票时，您所勾选的功能偏好及自愿填写的备注/联系邮箱才会加密传输至本服务，仅用于统计功能需求优先级与发送内测通知，绝不向任何第三方出售或共享。
-    </p>
-
-    <hr />
-
-    <h1>Privacy Policy (English Version)</h1>
-    <h2>1. Overview &amp; Single Purpose</h2>
-    <p>
-      <strong>ClearNote</strong> is a Chrome extension providing real-time Chinese-English translation and English grammar/expression explanations for workplace communication. We do <strong>not</strong> require user accounts, and we do <strong>not</strong> collect, track, sell, or monetize your browsing history, credentials, or personal data.
-    </p>
-
-    <h2>2. How Text &amp; Clipboard Data Are Handled</h2>
-    <ul>
-      <li><strong>User-Initiated Processing Only:</strong> Text is accessed solely when you type/paste into ClearNote, trigger inline lookup via text selection or double-copy, or enable the optional clipboard companion toggle in the extension UI.</li>
-      <li><strong>Transient Transmission:</strong> Selected or copied text is transmitted over HTTPS strictly to translation and grammar APIs (including ClearNote's zero-log edge proxy <code>clearnote-service.moosemosse19.workers.dev</code>, <code>translate.googleapis.com</code>, <code>clients5.google.com</code>, <code>api.mymemory.translated.net</code>, and <code>api.languagetool.org</code>) to return immediate translation and grammar feedback. ClearNote does not log or persist your translated messages on developer servers.</li>
-      <li><strong>Local Storage:</strong> User preferences and up to 8 recent lookup items are stored exclusively on your device via <code>chrome.storage.local</code> and can be cleared at any time.</li>
-      <li><strong>Optional Feature Survey:</strong> Only if you voluntarily submit the in-app feature request survey are your selected preferences and optional contact note sent to our service solely for product research.</li>
-    </ul>
-
-    <h2>3. Chrome Web Store Limited Use Disclosure</h2>
-    <p>
-      The use of information received from Chrome Extension APIs adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements. User data is never sold or used for advertising, creditworthiness, or unrelated purposes.
-    </p>
-  </main>
-</body>
-</html>`;
-
 function escapeHtml(s) {
   return String(s || "")
     .replace(/&/g, "&amp;")
@@ -312,7 +236,7 @@ function cleanArray(arr) {
   return arr.slice(0, 10).map((x) => String(x || "").slice(0, 120));
 }
 
-const EDGE_CACHE_VERSION = "v9";
+const EDGE_CACHE_VERSION = "v10";
 
 function computeWeakEtag(str) {
   let hash = 2166136261;
@@ -587,7 +511,50 @@ export default {
         "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800",
         () => ({
           status: 200,
-          body: minifyHtmlLight(PRIVACY_HTML),
+          body: minifyHtmlLight(renderPrivacyHtml(url, env)),
+          headers: {
+            ...SECURITY_HEADERS,
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        })
+      );
+    }
+
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      (pathname === "/support" || pathname === "/support/")
+    ) {
+      const fromKey = normalizeProductSource(url.searchParams.get("from")) || "none";
+      return await serveEdgeCached(
+        request,
+        ctx,
+        `/support/${fromKey}`,
+        "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        () => ({
+          status: 200,
+          body: minifyHtmlLight(renderSupportHtml(url, env)),
+          headers: {
+            ...SECURITY_HEADERS,
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        })
+      );
+    }
+
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      (pathname === "/terms" || pathname === "/terms/")
+    ) {
+      return await serveEdgeCached(
+        request,
+        ctx,
+        "/terms",
+        "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800",
+        () => ({
+          status: 200,
+          body: minifyHtmlLight(renderTermsHtml(url, env)),
           headers: {
             ...SECURITY_HEADERS,
             "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -612,15 +579,38 @@ export default {
         }
         const body = JSON.parse(raw || "{}");
         const now = new Date().toISOString();
+        const preferredPlan = String(body.preferredPlan || "").slice(0, 120);
+        const isProblemReport = preferredPlan.startsWith(PROBLEM_REPORT_PLAN_PREFIX);
+        const noteLimit = isProblemReport ? 2000 : 500;
+        const noteOrContact = String(body.noteOrContact || "").slice(0, noteLimit);
+        const contactEmail = String(body.contactEmail || "").trim().slice(0, 200);
+
+        if (isProblemReport && !noteOrContact.trim()) {
+          return Response.json(
+            { ok: false, error: "Problem description required" },
+            { status: 400, headers: CORS_HEADERS }
+          );
+        }
+
         const record = {
           id: crypto.randomUUID(),
           scenes: cleanArray(body.scenes),
           desiredFeatures: cleanArray(body.desiredFeatures),
-          preferredPlan: String(body.preferredPlan || "").slice(0, 120),
-          noteOrContact: String(body.noteOrContact || "").slice(0, 500),
+          preferredPlan,
+          noteOrContact,
           submittedAt: now,
           country: request.cf?.country || ""
         };
+        if (contactEmail) {
+          record.contactEmail = contactEmail;
+        }
+        if (isProblemReport) {
+          const source = normalizeProductSource(
+            preferredPlan.slice(PROBLEM_REPORT_PLAN_PREFIX.length)
+          );
+          record.kind = "problem-report";
+          record.sourceProduct = source || "unknown";
+        }
 
         if (env.SURVEY_KV) {
           const key = `survey:${now}:${record.id.slice(0, 8)}`;
@@ -664,7 +654,7 @@ export default {
                 <td>${escapeHtml((it.scenes || []).join("、"))}</td>
                 <td>${escapeHtml((it.desiredFeatures || []).join("、"))}</td>
                 <td>${escapeHtml(it.preferredPlan)}</td>
-                <td>${escapeHtml(it.noteOrContact)}</td>
+                <td>${escapeHtml(it.noteOrContact)}${it.contactEmail ? `<br />${escapeHtml(it.contactEmail)}` : ""}</td>
               </tr>`
             )
             .join("")

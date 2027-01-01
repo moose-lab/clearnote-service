@@ -1210,6 +1210,33 @@ ${verificationMeta ? `${verificationMeta}\n` : ""}
       gap: 10px;
     }
 
+    /* Support entry below FAQ */
+    .support-entry {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 18px;
+    }
+    .support-entry h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .support-entry p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
     /* FAQ */
     .faq-grid {
       display: grid;
@@ -1763,6 +1790,14 @@ ${analyticsScripts ? `${analyticsScripts}\n` : ""}</head>
         <div class="faq-grid">
 ${faqHtml}
         </div>
+
+        <aside class="support-entry" aria-label="使用问题反馈">
+          <div>
+            <h2>使用中遇到问题？告诉我们</h2>
+            <p>只需写你遇到的问题。</p>
+          </div>
+          <a class="btn btn-secondary" href="/support?from=clearnote">去反馈问题</a>
+        </aside>
       </div>
     </section>
 
@@ -1799,6 +1834,9 @@ ${faqHtml}
       <div>© 2026 轻译 ClearNote · Crafted by <a href="${AUTHOR_URL}" target="_blank" rel="noopener">Li Minghao</a></div>
       <div class="footer-links">
         <a href="/privacy">隐私权政策 (Privacy Policy)</a>
+        <a href="/support">支持与 FAQ (Support)</a>
+        <a href="/support?from=clearnote">支持与反馈</a>
+        <a href="/terms">使用条款 (Terms)</a>
         <a href="${CHROME_WEB_STORE_URL}" target="_blank" rel="noopener noreferrer">Chrome 应用商店</a>
         <a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
         <a href="/llms.txt">llms.txt</a>
