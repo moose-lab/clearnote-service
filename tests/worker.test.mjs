@@ -153,6 +153,8 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   const sitemapXml = await sitemapRes.text();
   assert.match(sitemapXml, /<loc>https:\/\/desk\.minghao\.si\/<\/loc>/);
   assert.match(sitemapXml, /<loc>https:\/\/desk\.minghao\.si\/privacy<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/desk\.minghao\.si\/support<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/desk\.minghao\.si\/terms<\/loc>/);
 
   const llmsRes = await worker.fetch(new Request("https://desk.minghao.si/llms.txt"), env, {});
   assert.equal(llmsRes.status, 200);
@@ -186,6 +188,14 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   const privacyRes = await worker.fetch(new Request("https://desk.minghao.si/privacy"), env, {});
   assert.equal(privacyRes.status, 200);
   assert.match(privacyRes.headers.get("Content-Type") || "", /text\/html/i);
+
+  const supportRes = await worker.fetch(new Request("https://desk.minghao.si/support"), env, {});
+  assert.equal(supportRes.status, 200);
+  assert.match(supportRes.headers.get("Content-Type") || "", /text\/html/i);
+
+  const termsRes = await worker.fetch(new Request("https://desk.minghao.si/terms"), env, {});
+  assert.equal(termsRes.status, 200);
+  assert.match(termsRes.headers.get("Content-Type") || "", /text\/html/i);
 
   const healthRes = await worker.fetch(new Request("https://desk.minghao.si/health"), env, {});
   assert.equal(healthRes.status, 200);
@@ -253,4 +263,162 @@ test("Landing page inline grammar analyzer finishes instantly without infinite R
   assert.ok(elapsed < 100, `analyzeGrammar took too long (${elapsed}ms)`);
   assert.equal(results.length, 4);
   assert.ok(results.every((r) => Array.isArray(r) && r.length >= 1), "Every preset should produce >= 1 grammar finding");
+});
+
+test("Landing page exposes secondary support entries below FAQ and in the footer", async () => {
+  const req = new Request("https://desk.minghao.si/", { method: "GET" });
+  const res = await worker.fetch(req, { SITE_URL: "https://desk.minghao.si" }, { waitUntil() {} });
+  assert.equal(res.status, 200);
+  const html = await res.text();
+
+  const faqIdx = html.indexOf("常见问题（FAQ）");
+  const supportIdx = html.indexOf("使用中遇到问题？告诉我们");
+  const ctaIdx = html.indexOf("让每天的英文邮件、Slack 与文档更轻松");
+  assert.ok(faqIdx >= 0, "FAQ heading must exist");
+  assert.ok(supportIdx > faqIdx, "Support entry must appear after the FAQ heading");
+  assert.ok(ctaIdx > supportIdx, "Support entry must appear before the bottom install CTA");
+  assert.match(html, /只需写你遇到的问题。/);
+  assert.match(html, /href="\/support\?from=clearnote"/);
+  assert.match(html, /支持与 FAQ \(Support\)/);
+  assert.match(html, /支持与反馈/);
+
+  const supportLinks = html.match(/href="\/support\?from=clearnote"/g) || [];
+  assert.ok(supportLinks.length >= 2, "FAQ-below entry and footer feedback link must both point to /support?from=clearnote");
+  assert.match(html, /class="btn btn-secondary"[^>]*href="\/support\?from=clearnote"|href="\/support\?from=clearnote"[^>]*class="btn btn-secondary"/);
+  assert.doesNotMatch(html, /support@clearnote\.app/);
+});
+
+test("GET /support renders a one-field problem form, source label, FAQ, and contact links", async () => {
+  const env = { SITE_URL: "https://desk.minghao.si" };
+
+  const withSource = await worker.fetch(
+    new Request("https://desk.minghao.si/support?from=clearnote"),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(withSource.status, 200);
+  const sourcedHtml = await withSource.text();
+  assert.match(sourcedHtml, /你在使用中遇到了什么问题？/);
+  assert.match(sourcedHtml, /来自：轻译 ClearNote/);
+  assert.match(sourcedHtml, /联系邮箱（选填）/);
+  assert.match(sourcedHtml, /id="support-feedback-form"/);
+  assert.match(sourcedHtml, /常见问题与快速排查/);
+  assert.match(sourcedHtml, /GitHub Issues \(moose-lab\/clearnote-extension\)/);
+  assert.match(sourcedHtml, /@liminghao001/);
+  assert.doesNotMatch(sourcedHtml, /请选择问题类型|问题分类|feedback type|category/i);
+  assert.doesNotMatch(sourcedHtml, /support@clearnote\.app/);
+  assert.equal((sourcedHtml.match(/<textarea/g) || []).length, 1);
+
+  const withoutSource = await worker.fetch(new Request("https://desk.minghao.si/support"), env, {
+    waitUntil() {}
+  });
+  assert.equal(withoutSource.status, 200);
+  const plainHtml = await withoutSource.text();
+  assert.match(plainHtml, /你在使用中遇到了什么问题？/);
+  assert.doesNotMatch(plainHtml, /来自：轻译 ClearNote/);
+  assert.doesNotMatch(plainHtml, /请选择问题类型|问题分类/);
+  assert.match(plainHtml, /常见问题与快速排查/);
+});
+
+test("POST /api/survey stores landing problem reports without breaking the extension survey payload", async () => {
+  const stored = [];
+  const env = {
+    SURVEY_KV: {
+      async put(key, value) {
+        stored.push({ key, value: JSON.parse(value) });
+      }
+    }
+  };
+
+  const oldPayload = {
+    scenes: ["slack", "gmail"],
+    desiredFeatures: ["tone-explain"],
+    preferredPlan: "monthly",
+    noteOrContact: "need-beta@example.com"
+  };
+  const oldRes = await worker.fetch(
+    new Request("https://desk.minghao.si/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(oldPayload)
+    }),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(oldRes.status, 200);
+  const oldJson = await oldRes.json();
+  assert.equal(oldJson.ok, true);
+  assert.equal(stored.length, 1);
+  assert.deepEqual(stored[0].value.scenes, ["slack", "gmail"]);
+  assert.deepEqual(stored[0].value.desiredFeatures, ["tone-explain"]);
+  assert.equal(stored[0].value.preferredPlan, "monthly");
+  assert.equal(stored[0].value.noteOrContact, "need-beta@example.com");
+  assert.equal(stored[0].value.kind, undefined);
+  assert.equal(stored[0].value.contactEmail, undefined);
+
+  const reportRes = await worker.fetch(
+    new Request("https://desk.minghao.si/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        preferredPlan: "problem-report:clearnote",
+        noteOrContact: "侧边栏翻译后无法复制译文",
+        contactEmail: "user@example.com"
+      })
+    }),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(reportRes.status, 200);
+  const reportJson = await reportRes.json();
+  assert.equal(reportJson.ok, true);
+  assert.equal(stored.length, 2);
+  assert.equal(stored[1].value.kind, "problem-report");
+  assert.equal(stored[1].value.sourceProduct, "clearnote");
+  assert.equal(stored[1].value.preferredPlan, "problem-report:clearnote");
+  assert.equal(stored[1].value.noteOrContact, "侧边栏翻译后无法复制译文");
+  assert.equal(stored[1].value.contactEmail, "user@example.com");
+  assert.deepEqual(stored[1].value.scenes, []);
+  assert.deepEqual(stored[1].value.desiredFeatures, []);
+
+  const noEmailRes = await worker.fetch(
+    new Request("https://desk.minghao.si/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        preferredPlan: "problem-report:unknown",
+        noteOrContact: "没有来源参数时也应能提交"
+      })
+    }),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(noEmailRes.status, 200);
+  assert.equal(stored[2].value.noteOrContact, "没有来源参数时也应能提交");
+  assert.equal(stored[2].value.contactEmail, undefined);
+
+  const missingProblem = await worker.fetch(
+    new Request("https://desk.minghao.si/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        preferredPlan: "problem-report:clearnote",
+        noteOrContact: "   "
+      })
+    }),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(missingProblem.status, 400);
+
+  const tooLarge = await worker.fetch(
+    new Request("https://desk.minghao.si/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ noteOrContact: "x".repeat(5000) })
+    }),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(tooLarge.status, 413);
 });
