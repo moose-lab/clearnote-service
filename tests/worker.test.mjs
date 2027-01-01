@@ -89,8 +89,8 @@ test("GET https://desk.minghao.si/ returns canonical indexable landing page with
   assert.equal(h1Matches.length, 1);
 
   // CTAs & viral share (Live Chrome Web Store one-click install only, no manual ZIP CTA)
-  assert.match(html, /chromewebstore\.google\.com\/detail\/clearnote-.*\/opanmcahdimpefbpfghapehgladdfjkb/);
-  assert.doesNotMatch(html, /kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.match(html, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(html, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.doesNotMatch(html, /data-cta="zip-/);
   assert.doesNotMatch(html, /clearnote-extension-v1\.0\.2\.zip/);
   assert.match(html, /data-share="copy-pitch"/);
@@ -163,7 +163,8 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   assert.match(llmsTxt, /https:\/\/desk\.minghao\.si\//);
   assert.match(llmsTxt, /Li Minghao/);
   assert.match(llmsTxt, /clearnote\.app/);
-  assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/clearnote-.*\/opanmcahdimpefbpfghapehgladdfjkb/);
+  assert.match(llmsTxt, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(llmsTxt, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(llmsTxt, /github\.com\/moose-lab\/clearnote-extension/);
 
   const ogPngRes = await worker.fetch(new Request("https://desk.minghao.si/og-image.png"), env, {});
@@ -188,14 +189,23 @@ test("SEO routes (/robots.txt, /sitemap.xml, /llms.txt, /og-image.png, /og-image
   const privacyRes = await worker.fetch(new Request("https://desk.minghao.si/privacy"), env, {});
   assert.equal(privacyRes.status, 200);
   assert.match(privacyRes.headers.get("Content-Type") || "", /text\/html/i);
+  const privacyHtml = await privacyRes.text();
+  assert.match(privacyHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(privacyHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const supportRes = await worker.fetch(new Request("https://desk.minghao.si/support"), env, {});
   assert.equal(supportRes.status, 200);
   assert.match(supportRes.headers.get("Content-Type") || "", /text\/html/i);
+  const supportHtml = await supportRes.text();
+  assert.match(supportHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(supportHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const termsRes = await worker.fetch(new Request("https://desk.minghao.si/terms"), env, {});
   assert.equal(termsRes.status, 200);
   assert.match(termsRes.headers.get("Content-Type") || "", /text\/html/i);
+  const termsHtml = await termsRes.text();
+  assert.match(termsHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(termsHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
 
   const healthRes = await worker.fetch(new Request("https://desk.minghao.si/health"), env, {});
   assert.equal(healthRes.status, 200);
@@ -303,6 +313,8 @@ test("GET /support renders a one-field problem form, source label, FAQ, and cont
   assert.match(sourcedHtml, /联系邮箱（选填）/);
   assert.match(sourcedHtml, /id="support-feedback-form"/);
   assert.match(sourcedHtml, /常见问题与快速排查/);
+  assert.match(sourcedHtml, /chromewebstore\.google\.com\/detail\/clearnote-.*\/kbkgcokhfpoakggkmpmmdihneeaopfbk/);
+  assert.doesNotMatch(sourcedHtml, /opanmcahdimpefbpfghapehgladdfjkb/);
   assert.match(sourcedHtml, /GitHub Issues \(moose-lab\/clearnote-extension\)/);
   assert.match(sourcedHtml, /@liminghao001/);
   assert.doesNotMatch(sourcedHtml, /请选择问题类型|问题分类|feedback type|category/i);
